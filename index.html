@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Renewable Energy Orchestration Platform - Government of Rajasthan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-container">
+            <div class="energy-loader">
+                <div class="solar-orbit"></div>
+                <div class="wind-orbit"></div>
+                <div class="battery-orbit"></div>
+            </div>
+            <p class="loader-text">Initializing Energy Systems...</p>
+        </div>
+    </div>
+
+    <!-- Government Header -->
+    <header class="gov-header">
+        <div class="gov-header-content">
+            <div class="gov-branding">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/90px-Emblem_of_India.svg.png" alt="Government Emblem" class="gov-emblem">
+                <div class="gov-titles">
+                    <h1 class="gov-title animated-title">Hybrid Renewable Energy Orchestration Platform</h1>
+                    <p class="gov-subtitle">Government of Rajasthan - Directorate of Technical Education</p>
+                </div>
+                <div class="gov-logos">
+                    <span class="digital-india pulse-animation">Digital India</span>
+                    <span class="make-in-india pulse-animation">Make in India</span>
+                    <span class="energy-india pulse-animation">Green Energy</span>
+                </div>
+            </div>
+        </div>
+        <!-- Live Status Bar -->
+        <div class="status-bar">
+            <div class="status-item">
+                <i class="fas fa-circle pulse-green"></i>
+                <span>System Online</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-clock"></i>
+                <span id="current-time">00:00:00</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-thermometer-half"></i>
+                <span id="temp">32°C</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-cloud-sun"></i>
+                <span id="weather">Clear</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="#dashboard" class="nav-link" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> 
+                        <span>Dashboard</span>
+                        <span class="nav-indicator"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#forecast" class="nav-link" data-page="forecast">
+                        <i class="fas fa-chart-line"></i> 
+                        <span>Forecast & AI</span>
+                        <span class="nav-indicator"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#control" class="nav-link" data-page="control">
+                        <i class="fas fa-sliders-h"></i> 
+                        <span>Control Center</span>
+                        <span class="nav-indicator"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reports" class="nav-link" data-page="reports">
+                        <i class="fas fa-file-alt"></i> 
+                        <span>Analytics</span>
+                        <span class="nav-indicator"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#alerts" class="nav-link" data-page="alerts">
+                        <i class="fas fa-bell"></i> 
+                        <span>Alerts</span>
+                        <span class="alert-badge breathing">3</span>
+                        <span class="nav-indicator"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#campus" class="nav-link" data-page="campus">
+                        <i class="fas fa-university"></i> 
+                        <span>Campus Map</span>
+                        <span class="nav-indicator"></span>
+                    </a>
+                </li>
+            </ul>
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="action-btn" id="emergency-stop">
+                    <i class="fas fa-power-off"></i>
+                </button>
+                <button class="action-btn" id="fullscreen-btn">
+                    <i class="fas fa-expand"></i>
+                </button>
+                <button class="action-btn" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page-content active">
+            <!-- Energy Overview Cards -->
+            <div class="energy-overview">
+                <div class="overview-header">
+                    <h2 class="section-heading">
+                        <span class="heading-icon"><i class="fas fa-bolt"></i></span>
+                        Real-Time Energy Overview
+                    </h2>
+                    <div class="view-toggles">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Enhanced KPI Cards -->
+                <div class="kpi-section">
+                    <div class="kpi-card solar-card glass-effect">
+                        <div class="kpi-background">
+                            <i class="fas fa-sun rotating"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-header">
+                                <i class="fas fa-sun"></i>
+                                <span class="kpi-label">Solar Generation</span>
+                            </div>
+                            <h3 class="kpi-value counting" id="solar-gen">0</h3>
+                            <div class="kpi-unit">kW</div>
+                            <div class="kpi-chart">
+                                <canvas id="solar-mini-chart"></canvas>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend up">
+                                    <i class="fas fa-arrow-up"></i> 12%
+                                </span>
+                                <span class="kpi-status">Optimal</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card wind-card glass-effect">
+                        <div class="kpi-background">
+                            <i class="fas fa-wind floating"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-header">
+                                <i class="fas fa-wind"></i>
+                                <span class="kpi-label">Wind Generation</span>
+                            </div>
+                            <h3 class="kpi-value counting" id="wind-gen">0</h3>
+                            <div class="kpi-unit">kW</div>
+                            <div class="kpi-chart">
+                                <canvas id="wind-mini-chart"></canvas>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend up">
+                                    <i class="fas fa-arrow-up"></i> 8%
+                                </span>
+                                <span class="kpi-status">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card battery-card glass-effect">
+                        <div class="kpi-background">
+                            <i class="fas fa-battery-three-quarters pulsing"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-header">
+                                <i class="fas fa-battery-three-quarters"></i>
+                                <span class="kpi-label">Battery Storage</span>
+                            </div>
+                            <h3 class="kpi-value counting" id="battery-soc">0</h3>
+                            <div class="kpi-unit">%</div>
+                            <div class="battery-visual">
+                                <div class="battery-shell">
+                                    <div class="battery-fill-animated" id="battery-fill"></div>
+                                    <div class="battery-bubbles"></div>
+                                </div>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend">Charging</span>
+                                <span class="kpi-status">200 kWh</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card grid-card glass-effect">
+                        <div class="kpi-background">
+                            <i class="fas fa-plug electric"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-header">
+                                <i class="fas fa-plug"></i>
+                                <span class="kpi-label">Grid Exchange</span>
+                            </div>
+                            <h3 class="kpi-value counting" id="grid-power">0</h3>
+                            <div class="kpi-unit">kW</div>
+                            <div class="grid-flow-indicator">
+                                <div class="flow-direction" id="grid-direction">
+                                    <i class="fas fa-arrow-down"></i>
+                                    <span>Importing</span>
+                                </div>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend down">
+                                    <i class="fas fa-arrow-down"></i> 25%
+                                </span>
+                                <span class="kpi-status">₹3.5/kWh</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card co2-card glass-effect">
+                        <div class="kpi-background">
+                            <i class="fas fa-leaf floating"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-header">
+                                <i class="fas fa-leaf"></i>
+                                <span class="kpi-label">CO₂ Saved</span>
+                            </div>
+                            <h3 class="kpi-value counting" id="co2-saved">0</h3>
+                            <div class="kpi-unit">tCO₂</div>
+                            <div class="tree-equivalent">
+                                <i class="fas fa-tree"></i>
+                                <span id="trees-saved">0 Trees</span>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend up">
+                                    <i class="fas fa-arrow-up"></i> 18%
+                                </span>
+                                <span class="kpi-status">Today</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Additional KPI Cards to add to your dashboard -->
+
+                    <!-- Energy Efficiency Card -->
+                    <div class="kpi-card efficiency-card glass-effect">
+                        <div class="kpi-background">
+                            <i class="fas fa-tachometer-alt rotating"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-header">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span class="kpi-label">System Efficiency</span>
+                            </div>
+                            <h3 class="kpi-value counting" id="efficiency-value">87</h3>
+                            <div class="kpi-unit">%</div>
+                            <div class="efficiency-gauge">
+                                <div class="gauge-container-small">
+                                    <div class="gauge-fill" style="width: 87%"></div>
+                                    <div class="gauge-marker" style="left: 87%"></div>
+                                </div>
+                                <div class="gauge-labels">
+                                    <span>0%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend up">
+                                    <i class="fas fa-arrow-up"></i> 5%
+                                </span>
+                                <span class="kpi-status">Optimal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cost Savings Card -->
+                    <div class="kpi-card savings-card glass-effect">
+                        <div class="kpi-background">
+                            <i class="fas fa-rupee-sign floating"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-header">
+                                <i class="fas fa-rupee-sign"></i>
+                                <span class="kpi-label">Cost Savings</span>
+                            </div>
+                            <h3 class="kpi-value counting" id="savings-value">2,340</h3>
+                            <div class="kpi-unit">₹</div>
+                            <div class="savings-breakdown">
+                                <div class="savings-item">
+                                    <span>Solar</span>
+                                    <span class="savings-amount">₹1,850</span>
+                                </div>
+                                <div class="savings-item">
+                                    <span>Wind</span>
+                                    <span class="savings-amount">₹490</span>
+                                </div>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend up">
+                                    <i class="fas fa-arrow-up"></i> 18%
+                                </span>
+                                <span class="kpi-status">Today</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Renewable Share Card -->
+                    <div class="kpi-card renewable-card glass-effect">
+                        <div class="kpi-background">
+                            <i class="fas fa-leaf pulsing"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-header">
+                                <i class="fas fa-leaf"></i>
+                                <span class="kpi-label">Renewable Share</span>
+                            </div>
+                            <h3 class="kpi-value counting" id="renewable-share">68</h3>
+                            <div class="kpi-unit">%</div>
+                            <div class="renewable-composition">
+                                <div class="composition-bar">
+                                    <div class="composition-solar" style="width: 45%"></div>
+                                    <div class="composition-wind" style="width: 23%"></div>
+                                </div>
+                                <div class="composition-labels">
+                                    <span>Solar: 45%</span>
+                                    <span>Wind: 23%</span>
+                                </div>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend up">
+                                    <i class="fas fa-arrow-up"></i> 12%
+                                </span>
+                                <span class="kpi-status">Target: 75%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Power Flow Visualization -->
+            <div class="power-flow-section glass-effect">
+                <h2 class="section-title">
+                    <i class="fas fa-project-diagram"></i>
+                    Live Energy Flow Visualization
+                </h2>
+                <div class="flow-controls">
+                    <button class="flow-btn active" data-flow="live">Live</button>
+                    <button class="flow-btn" data-flow="hourly">Hourly</button>
+                    <button class="flow-btn" data-flow="daily">Daily</button>
+                </div>
+                <div class="power-flow-container">
+                    <canvas id="flow-canvas"></canvas>
+                    <div class="flow-legend">
+                        <div class="legend-item">
+                            <span class="legend-color solar"></span>
+                            <span>Solar</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color wind"></span>
+                            <span>Wind</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color battery"></span>
+                            <span>Battery</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color grid"></span>
+                            <span>Grid</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Metrics Dashboard -->
+            <div class="metrics-dashboard">
+                <div class="metric-card glass-effect">
+                    <div class="metric-header">
+                        <h3>System Efficiency</h3>
+                        <i class="fas fa-info-circle" data-tooltip="Overall system performance"></i>
+                    </div>
+                    <div class="radial-progress" data-progress="85">
+                        <svg viewBox="0 0 200 200">
+                            <circle class="progress-bg" cx="100" cy="100" r="85"/>
+                            <circle class="progress-fill" cx="100" cy="100" r="85" id="efficiency-circle"/>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-value" id="efficiency-value">0</span>
+                            <span class="progress-label">%</span>
+                        </div>
+                    </div>
+                    <div class="metric-details">
+                        <div class="detail-item">
+                            <span>Target</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Average</span>
+                            <span>87%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-effect">
+                    <div class="metric-header">
+                        <h3>Renewable Share</h3>
+                        <i class="fas fa-info-circle" data-tooltip="Renewable energy percentage"></i>
+                    </div>
+                    <div class="radial-progress" data-progress="68">
+                        <svg viewBox="0 0 200 200">
+                            <circle class="progress-bg" cx="100" cy="100" r="85"/>
+                            <circle class="progress-fill renewable" cx="100" cy="100" r="85" id="renewable-circle"/>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-value" id="renewable-value">0</span>
+                            <span class="progress-label">%</span>
+                        </div>
+                    </div>
+                    <div class="metric-details">
+                        <div class="detail-item">
+                            <span>Solar</span>
+                            <span id="solar-share">0%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Wind</span>
+                            <span id="wind-share">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-effect">
+                    <div class="metric-header">
+                        <h3>Cost Savings</h3>
+                        <i class="fas fa-info-circle" data-tooltip="Today's savings"></i>
+                    </div>
+                    <div class="savings-counter">
+                        <span class="currency-symbol">₹</span>
+                        <span class="savings-value counting" id="cost-savings">0</span>
+                    </div>
+                    <div class="savings-chart">
+                        <canvas id="savings-trend"></canvas>
+                    </div>
+                    <div class="metric-details">
+                        <div class="detail-item">
+                            <span>This Month</span>
+                            <span>₹45,230</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>YTD</span>
+                            <span>₹5.2L</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-effect">
+                    <div class="metric-header">
+                        <h3>Load Factor</h3>
+                        <i class="fas fa-info-circle" data-tooltip="Current vs peak load"></i>
+                    </div>
+                    <div class="load-gauge">
+                        <div class="gauge-container">
+                            <div class="gauge-meter" id="load-gauge"></div>
+                            <div class="gauge-value" id="load-value">0 kW</div>
+                        </div>
+                    </div>
+                    <div class="metric-details">
+                        <div class="detail-item">
+                            <span>Peak Today</span>
+                            <span>180 kW</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Average</span>
+                            <span>120 kW</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forecast & AI Page -->
+        <div id="forecast" class="page-content">
+            <div class="forecast-header">
+                <h2 class="section-heading">
+                    <span class="heading-icon"><i class="fas fa-brain"></i></span>
+                    AI-Powered Energy Forecasting
+                </h2>
+                <div class="ai-status">
+                    <span class="ai-indicator active"></span>
+                    <span>AI Model Active</span>
+                </div>
+            </div>
+            
+            <!-- Enhanced Mode Selection -->
+            <div class="optimization-panel glass-effect">
+                <div class="panel-header">
+                    <h3>Optimization Strategy</h3>
+                    <button class="info-btn">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                </div>
+                <div class="mode-selector-enhanced">
+                    <div class="mode-card active" data-mode="cost">
+                        <div class="mode-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="mode-info">
+                            <h4>Cost Optimization</h4>
+                            <p>Minimize operational costs</p>
+                        </div>
+                        <div class="mode-stats">
+                            <span class="stat-value">₹12,340</span>
+                            <span class="stat-label">Saved Today</span>
+                        </div>
+                    </div>
+                    <div class="mode-card" data-mode="emission">
+                        <div class="mode-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="mode-info">
+                            <h4>Carbon Neutral</h4>
+                            <p>Maximize green energy usage</p>
+                        </div>
+                        <div class="mode-stats">
+                            <span class="stat-value">2.4 tCO₂</span>
+                            <span class="stat-label">Reduced</span>
+                        </div>
+                    </div>
+                    <div class="mode-card" data-mode="reliability">
+                        <div class="mode-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="mode-info">
+                            <h4>Grid Stability</h4>
+                            <p>Ensure reliable power supply</p>
+                        </div>
+                        <div class="mode-stats">
+                            <span class="stat-value">99.9%</span>
+                            <span class="stat-label">Uptime</span>
+                        </div>
+                    </div>
+                    <div class="mode-card" data-mode="hybrid">
+                        <div class="mode-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="mode-info">
+                            <h4>Balanced</h4>
+                            <p>Optimal mix of all factors</p>
+                        </div>
+                        <div class="mode-stats">
+                            <span class="stat-value">95%</span>
+                            <span class="stat-label">Optimal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Advanced Forecast Chart -->
+            <div class="forecast-container glass-effect">
+                <div class="chart-header">
+                    <h3>48-Hour Energy Forecast</h3>
+                    <div class="chart-controls">
+                        <button class="chart-btn active" data-range="24h">24H</button>
+                        <button class="chart-btn" data-range="48h">48H</button>
+                        <button class="chart-btn" data-range="7d">7D</button>
+                        <button class="chart-btn" data-range="30d">30D</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="forecastChart"></canvas>
+                </div>
+                <div class="forecast-accuracy">
+                    <div class="accuracy-item">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Model Accuracy: 94.2%</span>
+                    </div>
+                    <div class="accuracy-item">
+                        <i class="fas fa-cloud"></i>
+                        <span>Weather Confidence: High</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Recommendations Dashboard -->
+            <div class="ai-recommendations glass-effect">
+                <div class="recommendations-header">
+                    <h3>
+                        <i class="fas fa-robot"></i>
+                        AI-Generated Recommendations
+                    </h3>
+                    <div class="ai-confidence">
+                        <span>Confidence Level:</span>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: 92%"></div>
+                        </div>
+                        <span>92%</span>
+                    </div>
+                </div>
+                <div class="recommendations-timeline">
+                    <div class="timeline-item priority-high">
+                        <div class="timeline-time">11:00 AM</div>
+                        <div class="timeline-content">
+                            <div class="rec-icon">
+                                <i class="fas fa-battery-full"></i>
+                            </div>
+                            <div class="rec-details">
+                                <h4>Start Battery Charging</h4>
+                                <p>Solar generation will peak at 145kW. Charge batteries to 90% capacity.</p>
+                                <div class="rec-impact">
+                                    <span><i class="fas fa-rupee-sign"></i> Save ₹2,340</span>
+                                    <span><i class="fas fa-leaf"></i> -0.8 tCO₂</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item priority-medium">
+                        <div class="timeline-time">12:30 PM</div>
+                        <div class="timeline-content">
+                            <div class="rec-icon">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div class="rec-details">
+                                <h4>Schedule Heavy Loads</h4>
+                                <p>Run workshop machinery and HVAC at full capacity during solar peak.</p>
+                                <div class="rec-impact">
+                                    <span><i class="fas fa-rupee-sign"></i> Save ₹1,560</span>
+                                    <span><i class="fas fa-bolt"></i> 85kW Available</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item priority-low">
+                        <div class="timeline-time">3:00 PM</div>
+                        <div class="timeline-content">
+                            <div class="rec-icon">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="rec-details">
+                                <h4>Grid Export Opportunity</h4>
+                                <p>Export 15kWh excess energy at premium feed-in tariff.</p>
+                                <div class="rec-impact">
+                                    <span><i class="fas fa-rupee-sign"></i> Earn ₹780</span>
+                                    <span><i class="fas fa-chart-line"></i> ₹5.2/kWh</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictive Analytics -->
+            <div class="predictive-analytics">
+                <div class="analytics-card glass-effect">
+                    <h4>Solar Prediction</h4>
+                    <div class="prediction-chart">
+                        <canvas id="solar-prediction"></canvas>
+                    </div>
+                    <div class="prediction-stats">
+                        <div class="stat">
+                            <span>Peak</span>
+                            <strong>145 kW</strong>
+                        </div>
+                        <div class="stat">
+                            <span>Total</span>
+                            <strong>980 kWh</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card glass-effect">
+                    <h4>Wind Prediction</h4>
+                    <div class="prediction-chart">
+                        <canvas id="wind-prediction"></canvas>
+                    </div>
+                    <div class="prediction-stats">
+                        <div class="stat">
+                            <span>Average</span>
+                            <strong>45 kW</strong>
+                        </div>
+                        <div class="stat">
+                            <span>Total</span>
+                            <strong>540 kWh</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card glass-effect">
+                    <h4>Load Forecast</h4>
+                    <div class="prediction-chart">
+                        <canvas id="load-prediction"></canvas>
+                    </div>
+                    <div class="prediction-stats">
+                        <div class="stat">
+                            <span>Peak</span>
+                            <strong>180 kW</strong>
+                        </div>
+                        <div class="stat">
+                            <span>Total</span>
+                            <strong>2,100 kWh</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Center Page -->
+        <div id="control" class="page-content">
+            <h2 class="section-heading">
+                <span class="heading-icon"><i class="fas fa-sliders-h"></i></span>
+                Energy Management Control Center
+            </h2>
+            
+            <!-- System Controls -->
+            <div class="control-grid">
+                <div class="control-panel glass-effect">
+                    <h3>Solar Array Control</h3>
+                    <div class="control-status">
+                        <span class="status-indicator active"></span>
+                        <span>Active - Tracking</span>
+                    </div>
+                    <div class="control-slider">
+                        <label>Inverter Output</label>
+                        <input type="range" min="0" max="100" value="85" class="slider" id="solar-control">
+                        <span class="slider-value">85%</span>
+                    </div>
+                    <div class="control-buttons">
+                        <button class="ctrl-btn primary">Auto Track</button>
+                        <button class="ctrl-btn">Manual</button>
+                        <button class="ctrl-btn danger">Emergency Stop</button>
+                    </div>
+                </div>
+
+                <div class="control-panel glass-effect">
+                    <h3>Wind Turbine Control</h3>
+                    <div class="control-status">
+                        <span class="status-indicator active"></span>
+                        <span>Operating - 1,250 RPM</span>
+                    </div>
+                    <div class="turbine-visual">
+                        <div class="turbine spinning">
+                            <i class="fas fa-fan"></i>
+                        </div>
+                    </div>
+                    <div class="control-buttons">
+                        <button class="ctrl-btn primary">Feather</button>
+                        <button class="ctrl-btn">Brake</button>
+                        <button class="ctrl-btn danger">Stop</button>
+                    </div>
+                </div>
+
+                <div class="control-panel glass-effect">
+                    <h3>Battery Management</h3>
+                    <div class="battery-controls">
+                        <div class="battery-mode">
+                            <label>Operation Mode</label>
+                            <select class="control-select">
+                                <option>Auto</option>
+                                <option>Charge Only</option>
+                                <option>Discharge Only</option>
+                                <option>Standby</option>
+                            </select>
+                        </div>
+                        <div class="battery-limits">
+                            <div class="limit-control">
+                                <label>Max Charge</label>
+                                <input type="number" value="95" class="control-input">%
+                            </div>
+                            <div class="limit-control">
+                                <label>Min Discharge</label>
+                                <input type="number" value="20" class="control-input">%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-panel glass-effect">
+                    <h3>Grid Connection</h3>
+                    <div class="grid-controls">
+                        <div class="grid-status">
+                            <div class="status-row">
+                                <span>Voltage:</span>
+                                <strong>415V</strong>
+                            </div>
+                            <div class="status-row">
+                                <span>Frequency:</span>
+                                <strong>50.02 Hz</strong>
+                            </div>
+                            <div class="status-row">
+                                <span>Power Factor:</span>
+                                <strong>0.98</strong>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="ctrl-btn primary">Sync</button>
+                            <button class="ctrl-btn">Island Mode</button>
+                            <button class="ctrl-btn danger">Disconnect</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load Management -->
+            <div class="load-management glass-effect">
+                <h3>Campus Load Distribution</h3>
+                <div class="load-distribution">
+                    <div class="load-item">
+                        <div class="load-info">
+                            <i class="fas fa-building"></i>
+                            <span>Academic Block</span>
+                        </div>
+                        <div class="load-control">
+                            <span class="load-value">45 kW</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="load-item">
+                        <div class="load-info">
+                            <i class="fas fa-home"></i>
+                            <span>Hostels</span>
+                        </div>
+                        <div class="load-control">
+                            <span class="load-value">32 kW</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="load-item">
+                        <div class="load-info">
+                            <i class="fas fa-flask"></i>
+                            <span>Laboratories</span>
+                        </div>
+                        <div class="load-control">
+                            <span class="load-value">28 kW</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="load-item">
+                        <div class="load-info">
+                            <i class="fas fa-snowflake"></i>
+                            <span>HVAC Systems</span>
+                        </div>
+                        <div class="load-control">
+                            <span class="load-value">55 kW</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario Simulator -->
+            <div class="scenario-simulator glass-effect">
+                <h3>What-If Scenario Simulator</h3>
+                <div class="simulator-controls">
+                    <div class="sim-input">
+                        <label>Solar Capacity</label>
+                        <input type="range" min="50" max="200" value="150" class="sim-slider">
+                        <span>150 kW</span>
+                    </div>
+                    <div class="sim-input">
+                        <label>Wind Capacity</label>
+                        <input type="range" min="20" max="100" value="50" class="sim-slider">
+                        <span>50 kW</span>
+                    </div>
+                    <div class="sim-input">
+                        <label>Load Increase</label>
+                        <input type="range" min="-50" max="50" value="0" class="sim-slider">
+                        <span>0%</span>
+                    </div>
+                </div>
+                <button class="simulate-btn">
+                    <i class="fas fa-play"></i> Run Simulation
+                </button>
+                <div class="simulation-results">
+                    <h4>Simulation Results</h4>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span>Grid Dependency</span>
+                            <strong id="sim-grid">22%</strong>
+                        </div>
+                        <div class="result-item">
+                            <span>Cost Impact</span>
+                            <strong id="sim-cost">₹12,450</strong>
+                        </div>
+                        <div class="result-item">
+                            <span>CO₂ Reduction</span>
+                            <strong id="sim-co2">3.2 tCO₂</strong>
+                        </div>
+                        <div class="result-item">
+                            <span>ROI Period</span>
+                            <strong id="sim-roi">4.2 Years</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="reports" class="page-content">
+            <h2 class="section-heading">
+                <span class="heading-icon"><i class="fas fa-chart-bar"></i></span>
+                Analytics & Reporting Dashboard
+            </h2>
+            
+            <!-- Report Controls -->
+            <div class="report-controls glass-effect">
+                <div class="date-range-picker">
+                    <input type="date" id="start-date" value="2025-09-01">
+                    <span>to</span>
+                    <input type="date" id="end-date" value="2025-09-28">
+                    <button class="apply-btn">Apply</button>
+                </div>
+                <div class="report-actions">
+                    <button class="export-btn" id="export-excel">
+                        <i class="fas fa-file-excel"></i> Excel
+                    </button>
+                    <button class="export-btn" id="export-pdf">
+                        <i class="fas fa-file-pdf"></i> PDF
+                    </button>
+                    <button class="export-btn" id="print-report">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <button class="export-btn" id="schedule-report">
+                        <i class="fas fa-calendar"></i> Schedule
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Advanced Analytics -->
+            <div class="analytics-grid">
+                <div class="analytics-card large glass-effect">
+                    <h3>Energy Generation Breakdown</h3>
+                    <div class="chart-container">
+                        <canvas id="stackedAreaChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="analytics-card glass-effect">
+                    <h3>Source Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="donutChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="dot solar"></span>
+                            <span>Solar: 45%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="dot wind"></span>
+                            <span>Wind: 25%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="dot battery"></span>
+                            <span>Battery: 12%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="dot grid"></span>
+                            <span>Grid: 18%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analytics-card glass-effect">
+                    <h3>Performance Metrics</h3>
+                    <div class="metrics-list">
+                        <div class="metric-row">
+                            <span>Capacity Factor</span>
+                            <div class="metric-bar">
+                                <div class="bar-fill" style="width: 78%"></div>
+                            </div>
+                            <strong>78%</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Availability</span>
+                            <div class="metric-bar">
+                                <div class="bar-fill" style="width: 96%"></div>
+                            </div>
+                            <strong>96%</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Performance Ratio</span>
+                            <div class="metric-bar">
+                                <div class="bar-fill" style="width: 82%"></div>
+                            </div>
+                            <strong>82%</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Grid Stability</span>
+                            <div class="metric-bar">
+                                <div class="bar-fill" style="width: 99%"></div>
+                            </div>
+                            <strong>99%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Financial Analysis -->
+            <div class="financial-analysis glass-effect">
+                <h3>Financial Performance</h3>
+                <div class="financial-grid">
+                    <div class="financial-card">
+                        <i class="fas fa-rupee-sign"></i>
+                        <div class="financial-data">
+                            <span>Monthly Savings</span>
+                            <strong>₹45,230</strong>
+                            <span class="change up">+22%</span>
+                        </div>
+                    </div>
+                    <div class="financial-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="financial-data">
+                            <span>ROI Progress</span>
+                            <strong>42%</strong>
+                            <span class="change">2.8 years left</span>
+                        </div>
+                    </div>
+                    <div class="financial-card">
+                        <i class="fas fa-bolt"></i>
+                        <div class="financial-data">
+                            <span>Cost per kWh</span>
+                            <strong>₹2.8</strong>
+                            <span class="change down">-15%</span>
+                        </div>
+                    </div>
+                    <div class="financial-card">
+                        <i class="fas fa-piggy-bank"></i>
+                        <div class="financial-data">
+                            <span>YTD Savings</span>
+                            <strong>₹5.2L</strong>
+                            <span class="change up">+28%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cost-breakdown">
+                    <h4>Cost Breakdown Analysis</h4>
+                    <canvas id="costChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Compliance Dashboard -->
+            <div class="compliance-dashboard glass-effect">
+                <h3>Regulatory Compliance Status</h3>
+                <div class="compliance-grid">
+                    <div class="compliance-item success">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="compliance-info">
+                            <h4>Renewable Target</h4>
+                            <p>68% achieved (Target: 40%)</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 170%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compliance-item success">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="compliance-info">
+                            <h4>Carbon Reduction</h4>
+                            <p>12.5 tCO₂ (Target: 10 tCO₂)</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 125%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compliance-item warning">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div class="compliance-info">
+                            <h4>Grid Stability</h4>
+                            <p>98.5% (Target: 99%)</p>
+                            <div class="progress-bar warning">
+                                <div class="progress" style="width: 98.5%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compliance-item success">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="compliance-info">
+                            <h4>Energy Efficiency</h4>
+                            <p>87% (Target: 85%)</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 102%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts Page -->
+        <div id="alerts" class="page-content">
+            <h2 class="section-heading">
+                <span class="heading-icon"><i class="fas fa-bell"></i></span>
+                Real-Time Alerts & Notifications
+            </h2>
+            
+            <!-- Alert Statistics -->
+            <div class="alert-stats">
+                <div class="stat-card glass-effect critical">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <div class="stat-info">
+                        <span class="stat-number">2</span>
+                        <span class="stat-label">Critical</span>
+                    </div>
+                </div>
+                <div class="stat-card glass-effect warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="stat-info">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Warnings</span>
+                    </div>
+                </div>
+                <div class="stat-card glass-effect info">
+                    <i class="fas fa-info-circle"></i>
+                    <div class="stat-info">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Information</span>
+                    </div>
+                </div>
+                <div class="stat-card glass-effect resolved">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-info">
+                        <span class="stat-number">28</span>
+                        <span class="stat-label">Resolved</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alert Filters -->
+            <div class="alert-controls glass-effect">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="critical">Critical</button>
+                    <button class="filter-btn" data-filter="warning">Warning</button>
+                    <button class="filter-btn" data-filter="info">Info</button>
+                </div>
+                <div class="alert-actions">
+                    <button class="action-btn">
+                        <i class="fas fa-check"></i> Mark All Read
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                    <button class="action-btn danger">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Live Alerts Feed -->
+            <div class="alerts-feed" id="alerts-container">
+                <!-- Alerts will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Campus Map Page -->
+        <div id="campus" class="page-content">
+            <h2 class="section-heading">
+                <span class="heading-icon"><i class="fas fa-map"></i></span>
+                Campus Energy Infrastructure Map
+            </h2>
+            
+            <div class="map-container glass-effect">
+                <div class="map-controls">
+                    <button class="map-btn active" data-view="energy">Energy View</button>
+                    <button class="map-btn" data-view="thermal">Thermal Map</button>
+                    <button class="map-btn" data-view="infrastructure">Infrastructure</button>
+                </div>
+                <div class="campus-map">
+                    <svg viewBox="0 0 1000 600" id="campus-svg">
+                        <!-- Campus Buildings -->
+                        <rect x="100" y="100" width="150" height="100" class="building academic" data-name="Academic Block" data-load="45kW"/>
+                        <rect x="300" y="100" width="120" height="100" class="building lab" data-name="Laboratory" data-load="28kW"/>
+                        <rect x="470" y="100" width="180" height="100" class="building admin" data-name="Admin Building" data-load="22kW"/>
+                        <rect x="100" y="250" width="200" height="120" class="building hostel" data-name="Boys Hostel" data-load="35kW"/>
+                        <rect x="350" y="250" width="200" height="120" class="building hostel" data-name="Girls Hostel" data-load="32kW"/>
+                        <rect x="600" y="250" width="150" height="120" class="building workshop" data-name="Workshop" data-load="55kW"/>
+                        
+                        <!-- Solar Panels -->
+                        <g class="solar-array">
+                            <rect x="100" y="420" width="200" height="80" class="solar-panel" data-capacity="50kW"/>
+                            <rect x="320" y="420" width="200" height="80" class="solar-panel" data-capacity="50kW"/>
+                            <rect x="540" y="420" width="200" height="80" class="solar-panel" data-capacity="50kW"/>
+                        </g>
+                        
+                        <!-- Wind Turbines -->
+                        <circle cx="850" cy="200" r="30" class="wind-turbine" data-capacity="25kW"/>
+                        <circle cx="850" cy="300" r="30" class="wind-turbine" data-capacity="25kW"/>
+                        
+                        <!-- Battery Storage -->
+                        <rect x="800" y="450" width="100" height="60" class="battery-storage" data-capacity="200kWh"/>
+                        
+                        <!-- Power Lines -->
+                        <path d="M 175 200 L 175 420" class="power-line"/>
+                        <path d="M 360 200 L 360 420" class="power-line"/>
+                        <path d="M 560 200 L 560 420" class="power-line"/>
+                        <path d="M 850 230 L 850 450" class="power-line"/>
+                    </svg>
+                    
+                    <!-- Map Legend -->
+                    <div class="map-legend">
+                        <h4>Legend</h4>
+                        <div class="legend-item">
+                            <span class="legend-icon building"></span>
+                            <span>Buildings</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-icon solar"></span>
+                            <span>Solar Arrays</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-icon wind"></span>
+                            <span>Wind Turbines</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-icon battery"></span>
+                            <span>Battery Storage</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Building Info Popup -->
+                    <div class="building-popup" id="building-popup">
+                        <h4 id="popup-title">Building Name</h4>
+                        <div class="popup-stats">
+                            <div class="popup-stat">
+                                <span>Current Load:</span>
+                                <strong id="popup-load">0 kW</strong>
+                            </div>
+                            <div class="popup-stat">
+                                <span>Status:</span>
+                                <strong id="popup-status">Active</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Campus Statistics -->
+            <div class="campus-stats">
+                <div class="campus-stat-card glass-effect">
+                    <i class="fas fa-building"></i>
+                    <div class="stat-content">
+                        <h4>Total Buildings</h4>
+                        <span class="stat-value">12</span>
+                    </div>
+                </div>
+                <div class="campus-stat-card glass-effect">
+                    <i class="fas fa-solar-panel"></i>
+                    <div class="stat-content">
+                        <h4>Solar Capacity</h4>
+                        <span class="stat-value">150 kW</span>
+                    </div>
+                </div>
+                <div class="campus-stat-card glass-effect">
+                    <i class="fas fa-wind"></i>
+                    <div class="stat-content">
+                        <h4>Wind Capacity</h4>
+                        <span class="stat-value">50 kW</span>
+                    </div>
+                </div>
+                <div class="campus-stat-card glass-effect">
+                    <i class="fas fa-battery-full"></i>
+                    <div class="stat-content">
+                        <h4>Storage Capacity</h4>
+                        <span class="stat-value">200 kWh</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gov-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About DTE Rajasthan</a></li>
+                    <li><a href="#">Energy Policy</a></li>
+                    <li><a href="#">Technical Documentation</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">User Manual</a></li>
+                    <li><a href="#">API Documentation</a></li>
+                    <li><a href="#">Training Videos</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Compliance</h4>
+                <ul>
+                    <li><a href="#">Energy Standards</a></li>
+                    <li><a href="#">Carbon Credits</a></li>
+                    <li><a href="#">Audit Reports</a></li>
+                    <li><a href="#">Certifications</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+                <div class="helpline">
+                    <i class="fas fa-phone"></i>
+                    <span>Helpline: 1800-XXX-XXXX</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Government of Rajasthan. All Rights Reserved. | Developed for Smart India Hackathon 2025 | Version 2.0</p>
+            <p class="footer-links">
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Terms of Use</a> | 
+                <a href="#">Accessibility</a> | 
+                <a href="#">RTI</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Particles.js for background effects -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
